@@ -11,4 +11,4 @@ for param in model.parameters():
 for param in model.classifier.parameters():
     param.requires_grad = True
 
-print(model)
+#print(model)

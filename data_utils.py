@@ -15,14 +15,14 @@ NUM_WORKERS = 2
 train_transform = Compose([
     Resize((IMAGE_SIZE, IMAGE_SIZE)),
     ToTensor(),
-    Normalize(mean=MEAN, std=STD),
     RandomHorizontalFlip(p=0.2),
     RandomVerticalFlip(p=0.2),
-    RandomRotation([-5, 5], fill=255),
+    RandomRotation([-5, 5], fill=0),  # 0 — в нормализованном пространстве; fill=255 портил BatchNorm
     ColorJitter(
         brightness=0.2,
         contrast=0.2,
-        saturation=0.2)
+        saturation=0.2),
+    Normalize(mean=MEAN, std=STD),
 ])
 
 test_transform = Compose([
