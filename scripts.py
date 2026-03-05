@@ -102,7 +102,7 @@ def validate_one_epoch(model: nn.Module,
 optimizer = AdamW(model.parameters(), lr=0.001)
 criterion = nn.CrossEntropyLoss()
 EPOCHS = 100
-best_vloss = inf
+best_vloss = -inf
 device = 'cuda' if cuda.is_available() else 'cpu'
 model.to(device)
 
